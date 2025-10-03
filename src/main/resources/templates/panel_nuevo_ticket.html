@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nuevo Ticket - Mesa de Soporte</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/panel_common.css}">
+</head>
+<body th:attr="data-userid=${usuarioId}">
+
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+<div class="main">
+  <h2><i class="fa-solid fa-ticket"></i> Crear Nuevo Ticket</h2>
+
+  <div class="ticket-form-container">
+    <form id="ticketForm">
+      <div class="form-group">
+        <label for="titulo">Título del problema</label>
+        <input type="text" id="titulo" name="titulo"
+               placeholder="Ej: Mi computadora no enciende" required>
+      </div>
+
+      <div class="form-group">
+        <label for="descripcion">Descripción detallada</label>
+        <textarea id="descripcion" name="descripcion" rows="6"
+                  placeholder="Describe tu problema con el mayor detalle posible..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn-primary">
+        <i class="fa-solid fa-paper-plane"></i> Enviar Ticket
+      </button>
+    </form>
+
+    <div id="ticketResult" class="ticket-result hidden">
+      <div class="alert alert-success">
+        <i class="fa-solid fa-check-circle"></i>
+        <div>
+          <h4>Ticket creado exitosamente</h4>
+          <p>Categoría: <span id="resultCategoria"></span></p>
+          <p>Prioridad: <span id="resultPrioridad"></span></p>
+          <div id="botResponse" class="bot-response"></div>
+          <a th:href="@{/panel_estudiantes/mis-tickets}" class="btn-secondary">Ver mis tickets</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script th:src="@{/js/panel_common.js}"></script>
+<script th:src="@{/js/nuevo_ticket.js}"></script>
+</body>
+</html>

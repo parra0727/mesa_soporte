@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesa de Soporte Técnico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/styles_index.css}">
+</head>
+<body>
+<header>
+    <h2>Mesa de Soporte Técnico</h2>
+    <nav>
+        <a href="#objetivo">Objetivo</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#proyecto">Proyecto</a>
+        <a href="#contacto">Contacto</a>
+        <button class="btn-login" onclick="abrirModal()">Ingresar</button>
+    </nav>
+    <button id="toggle-theme">🌙</button>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+    <h1>Soporte Técnico Moderno</h1>
+    <p>Tu aliado confiable en mantenimiento de software y hardware, con soluciones virtuales y presenciales.</p>
+    <img src="https://via.placeholder.com/600x400" alt="Soporte Técnico">
+</section>
+
+<!-- Objetivo -->
+<section class="section" id="objetivo">
+    <h2>🎯 Nuestro Objetivo</h2>
+    <div class="two-column">
+        <div>
+            <p>
+                Nuestra misión es transformar la forma en la que las personas acceden al soporte técnico.
+                Ofrecemos una experiencia innovadora, donde los usuarios pueden registrar solicitudes en línea,
+                recibir atención virtual inmediata y, si es necesario, acudir a un punto físico para reparaciones más complejas.
+            </p>
+            <p>
+                Queremos ser reconocidos por nuestra rapidez, calidad de servicio y confiabilidad,
+                brindando soluciones tecnológicas al alcance de todos.
+            </p>
+        </div>
+        <img src="https://via.placeholder.com/500x350" alt="Equipo de trabajo">
+    </div>
+</section>
+
+<!-- Servicios -->
+<section class="section" id="servicios">
+    <h2>⚡ Nuestros Servicios</h2>
+    <div class="cards">
+        <div class="card"><i class="fa-solid fa-laptop-code"></i><h3>Software</h3><p>Instalación, optimización y reparación de sistemas operativos y programas.</p></div>
+        <div class="card"><i class="fa-solid fa-microchip"></i><h3>Hardware</h3><p>Diagnóstico y reparación de componentes físicos de tu equipo.</p></div>
+        <div class="card"><i class="fa-solid fa-shield-halved"></i><h3>Mantenimiento Preventivo</h3><p>Limpieza y optimización regular para evitar fallas futuras.</p></div>
+        <div class="card"><i class="fa-solid fa-screwdriver-wrench"></i><h3>Mantenimiento Correctivo</h3><p>Solución inmediata de problemas críticos en tus dispositivos.</p></div>
+        <div class="card"><i class="fa-solid fa-headset"></i><h3>Soporte Virtual</h3><p>Asistencia en línea para resolver problemas sin salir de casa.</p></div>
+        <div class="card"><i class="fa-solid fa-building"></i><h3>Punto Presencial</h3><p>Atención física en nuestras instalaciones para reparaciones avanzadas.</p></div>
+    </div>
+</section>
+
+<!-- Beneficios -->
+<section class="section" id="beneficios">
+    <h2>🌟 Beneficios de Usar Nuestra Plataforma</h2>
+    <ul style="text-align:left; max-width:800px; margin:auto;">
+        <li>⏱️ <b>Rapidez:</b> respuestas en minutos y seguimiento continuo.</li>
+        <li>📡 <b>Flexibilidad:</b> atención virtual o presencial según la necesidad.</li>
+        <li>🛠️ <b>Profesionalismo:</b> técnicos capacitados para resolver cualquier tipo de problema.</li>
+        <li>🏢 <b>Visión empresarial:</b> pensado tanto para usuarios individuales como para compañías.</li>
+        <li>🔒 <b>Seguridad:</b> protección de datos e información de cada solicitud.</li>
+    </ul>
+</section>
+
+<!-- Proyecto en desarrollo -->
+<section class="section" id="proyecto">
+    <h2>🚀 Proyecto en Desarrollo</h2>
+    <p>
+        Esta plataforma es un prototipo académico en constante evolución.
+        Actualmente estamos desarrollando módulos de:
+    </p>
+    <ul style="text-align:left; max-width:700px; margin:auto;">
+        <li>👤 Registro y login de usuarios.</li>
+        <li>📝 Creación y seguimiento de solicitudes.</li>
+        <li>📊 Panel administrativo para técnicos.</li>
+        <li>📱 Versión móvil con acceso rápido.</li>
+    </ul>
+    <p>
+        ¡Esto apenas comienza! Próximamente, podrás ver cómo el sistema conecta en tiempo real usuarios y técnicos.
+    </p>
+    <img src="https://via.placeholder.com/600x400" alt="Prototipo en desarrollo">
+</section>
+
+<!-- Contacto -->
+<section class="section" id="contacto">
+    <h2>📞 Contáctanos</h2>
+    <p>Correo: soporte@mesadesoporte.com</p>
+    <p>Teléfono: +57 3046080060</p>
+    <p>Síguenos en redes sociales</p>
+    <div>
+        <i class="fab fa-facebook fa-2x"></i>
+        <i class="fab fa-twitter fa-2x"></i>
+        <i class="fab fa-linkedin fa-2x"></i>
+    </div>
+</section>
+
+<!-- MODAL LOGIN -->
+<div id="modalLogin" class="modal" th:classappend="${abrirLogin} ? ' mostrar' : ''">
+    <div class="modal-content">
+        <span class="cerrar" onclick="cerrarModal()">&times;</span>
+        <h2>Ingresar</h2>
+
+        <!-- Error global -->
+        <div class="alert-danger" th:if="${error != null}">
+            <p th:text="${error}"></p>
+        </div>
+
+        <form th:action="@{/usuarios/login}" th:object="${loginUsuarioDTO}" method="POST" id="loginForm">
+            <label for="email_user">Correo Electrónico</label>
+            <input type="text" id="email_user" th:field="*{email_user}" placeholder="Ingresa tu correo electrónico"/>
+            <p class="error-mensaje" th:if="${#fields.hasErrors('email_user')}" th:errors="*{email_user}"></p>
+
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" th:field="*{password}" placeholder="Ingresa tu contraseña"/>
+            <p class="error-mensaje" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+
+            <button type="submit">Entrar</button>
+        </form>
+
+        <p>¿No tienes cuenta? <a href="#" onclick="abrirRegistro()">Regístrate aquí</a></p>
+    </div>
+</div>
+<!-- MODAL REGISTRO -->
+<div id="modalRegistro" class="modal">
+    <div class="modal-content">
+        <span class="cerrar" onclick="cerrarRegistro()">&times;</span>
+        <h2>Registro de Usuario</h2>
+        <form th:action="@{/usuarios/registro}" method="POST" th:object="${registroUsuarioDTO}" id="registroForm">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" placeholder="Ingresa tu nombre completo" required th:field="*{nombre}"/>
+
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" placeholder="ejemplo@correo.com" required th:field="*{email}"/>
+            <p class="error-mensaje" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+
+            <label for="telefono">Número de teléfono</label>
+            <input type="tel" id="telefono" placeholder="123 456 7890" required th:field="*{telefono}"/>
+            <p class="error-mensaje" th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}"></p>
+
+            <label for="ciudad">Ciudad</label>
+            <input type="text" id="ciudad" placeholder="Ej: Medellín" required th:field="*{ciudad}"/>
+
+            <label for="passwordReg">Contraseña</label>
+            <input type="password" id="passwordReg" placeholder="Crea una contraseña" required th:field="*{password}"/>
+
+            <label for="confirmpassword">Confirmar contraseña</label>
+            <input type="password" id="confirmpassword" placeholder="Repite tu contraseña" required th:field="*{confirmpassword}"/>
+
+            <button type="submit">Registrarme</button>
+        </form>
+        <div th:if="${success != null}" class="alert-success">
+            <p th:text="${success}"></p>
+        </div>
+        <div th:if="${error != null}" class="alert-danger">
+            <p th:text="${error}"></p>
+        </div>
+        <p>¿Ya tienes cuenta? <a href="#" onclick="cambiarAlogin()">Inicia sesión aquí</a></p>
+    </div>
+</div>
+<!-- Contenedor de notificaciones -->
+<div id="toast-container" class="toast-container"></div>
+<footer>
+    <p>© 2025 Mesa de Soporte Técnico | Prototipo académico en desarrollo</p>
+</footer>
+<script th:src="@{/js/scripts_index.js}"></script>
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    const abrirRegistroFlag = /*[[${abrirRegistro}]]*/ false;
+    const abrirLoginFlag = /*[[${abrirLogin}]]*/ false;
+    const mensajeSuccess = /*[[${success}]]*/ null;
+    const mensajeError = /*[[${error}]]*/ null;
+
+    document.addEventListener("DOMContentLoaded", function () {
+        // Abrir automáticamente modal de registro o login según backend
+        if (abrirRegistroFlag) abrirRegistro();
+        if (abrirLoginFlag) abrirModal();
+
+        // Mostrar overlay de carga cuando se envían formularios
+        const overlay = document.getElementById("loading-overlay");
+        const forms = document.querySelectorAll("form");
+        forms.forEach(form => {
+            form.addEventListener("submit", function (e) {
+                if (form.checkValidity()) {
+                    overlay.classList.remove("hidden"); // mostrar overlay
+                } else {
+                    e.preventDefault();
+                    form.reportValidity();
+                }
+            });
+        });
+
+        // Mensajes globales
+        if (mensajeSuccess) {
+            overlay.classList.add("hidden"); // ocultar overlay si estaba
+            mostrarToast(mensajeSuccess,"success"); // puedes reemplazar con un modal más bonito
+            abrirLoginFlag && abrirModal(); // abrir login si el registro fue exitoso
+        }
+        if (mensajeError) {
+            overlay.classList.add("hidden");
+            mostrarToast(mensajeError,"error"); // error mostrado al usuario
+            abrirRegistroFlag && abrirRegistro(); // abrir registro si hubo error
+        }
+    });
+    document.querySelector("#modalRegistro form").addEventListener("submit", function(e) {
+        const password = document.querySelector("#passwordReg").value;
+        const confirmPassword = document.querySelector("#confirmpassword").value;
+
+        if (password !== confirmPassword) {
+            e.preventDefault(); // Evita que se envíe
+            mostrarToast("Las contraseñas no coinciden!", "error"); // Tu función toast
+            return false;
+        }
+    });
+    /*]]>*/
+</script>
+
+
+<!-- Loading overlay (oculto por defecto) -->
+<div id="loading-overlay" class="hidden" aria-hidden="true" role="status" aria-label="Procesando">
+    <div class="spinner" aria-hidden="true">
+        <div class="double-bounce1"></div>
+        <div class="double-bounce2"></div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inicio - Mesa de Soporte</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/panel_common.css}">
+</head>
+<body th:attr="data-username=${nombreUsuario}, data-userid=${usuarioId}">
+
+<!-- Incluir Sidebar -->
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+<div class="main">
+  <h2>Bienvenido, <span th:text="${nombreUsuario}">Usuario</span></h2>
+
+  <div class="welcome-cards">
+    <a th:href="@{/panel_estudiantes/nuevo-ticket}" class="welcome-card">
+      <i class="fa-solid fa-plus-circle"></i>
+      <h3>Crear Ticket</h3>
+      <p>Reporta un problema técnico</p>
+    </a>
+
+    <a th:href="@{/panel_estudiantes/mis-tickets}" class="welcome-card">
+      <i class="fa-solid fa-list-check"></i>
+      <h3>Mis Tickets</h3>
+      <p>Ver estado de tus solicitudes</p>
+    </a>
+
+    <a th:href="@{/panel_estudiantes/faqs}" class="welcome-card">
+      <i class="fa-solid fa-book"></i>
+      <h3>FAQs</h3>
+      <p>Respuestas rápidas</p>
+    </a>
+  </div>
+</div>
+
+<script th:src="@{/js/panel_common.js}"></script>
+</body>
+</html>

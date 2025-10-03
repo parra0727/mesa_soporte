@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gestión de Tickets - Mesa de Soporte</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/panel_common.css}">
+  <link rel="stylesheet" th:href="@{/css/admin_tickets.css}">
+</head>
+<body th:attr="data-username=${nombreAdmin}">
+
+<div th:replace="~{fragments/sidebar_admin :: sidebar}"></div>
+
+<div class="main">
+  <h2><i class="fa-solid fa-ticket"></i> Gestión de Tickets</h2>
+
+  <!-- Filtros -->
+  <div class="filters">
+    <button class="filter-btn active" data-filter="todos">
+      <i class="fa-solid fa-list"></i> Todos
+    </button>
+    <button class="filter-btn" data-filter="ABIERTO">
+      <i class="fa-solid fa-folder-open"></i> Abiertos
+    </button>
+    <button class="filter-btn" data-filter="EN_PROCESO">
+      <i class="fa-solid fa-spinner"></i> En Proceso
+    </button>
+    <button class="filter-btn" data-filter="sin-asignar">
+      <i class="fa-solid fa-user-clock"></i> Sin Asignar
+    </button>
+    <button class="filter-btn" data-filter="mis-tickets">
+      <i class="fa-solid fa-user-check"></i> Mis Tickets
+    </button>
+    <button class="filter-btn" data-filter="RESUELTO">
+      <i class="fa-solid fa-check-circle"></i> Resueltos
+    </button>
+    <button class="filter-btn" data-filter="CERRADO">
+      <i class="fa-solid fa-times-circle"></i> Cerrados
+    </button>
+  </div>
+
+  <!-- Búsqueda -->
+  <div class="search-box">
+    <i class="fa-solid fa-search"></i>
+    <input type="text" id="ticketSearch" placeholder="Buscar por título, ID o usuario...">
+  </div>
+
+  <!-- Lista de Tickets -->
+  <div id="ticketsList" class="tickets-list">
+    <div class="loading">
+      <i class="fa-solid fa-spinner fa-spin"></i> Cargando tickets...
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Gestión de Ticket -->
+<div id="ticketModal" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3><i class="fa-solid fa-ticket"></i> Gestionar Ticket</h3>
+      <button class="modal-close" onclick="cerrarModal()">
+        <i class="fa-solid fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body" id="ticketModalBody">
+      <!-- Contenido dinámico -->
+    </div>
+  </div>
+</div>
+
+<script th:src="@{/js/panel_common.js}"></script>
+<script th:src="@{/js/admin_tickets.js}"></script>
+</body>
+</html>

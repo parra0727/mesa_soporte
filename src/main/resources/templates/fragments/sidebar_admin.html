@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<body>
+
+<div th:fragment="sidebar" class="sidebar">
+  <div class="logo">
+    <i class="fa-solid fa-user-shield"></i> Admin Panel
+  </div>
+
+  <label class="theme-toggle">
+    <input type="checkbox" id="themeToggle">
+    <span class="slider"></span>
+  </label>
+
+  <nav class="nav">
+    <a href="/admin/dashboard" class="nav-btn">
+      <i class="fa-solid fa-dashboard"></i>
+      <span>Dashboard</span>
+    </a>
+
+    <a href="/admin/tickets" class="nav-btn">
+      <i class="fa-solid fa-ticket"></i>
+      <span>Gestión de Tickets</span>
+    </a>
+
+    <a href="/admin/estadisticas" class="nav-btn">
+      <i class="fa-solid fa-chart-line"></i>
+      <span>Estadísticas</span>
+    </a>
+  </nav>
+
+  <div class="user">
+    <i class="fa-solid fa-user-shield"></i>
+    <div>
+      <div th:text="${nombreAdmin}">Admin</div>
+      <small style="color: rgba(255,255,255,0.7);">Administrador</small>
+    </div>
+  </div>
+
+  <a href="/admin/logout" class="nav-btn" style="margin-top: 10px; background: rgba(231, 76, 60, 0.2);">
+    <i class="fa-solid fa-right-from-bracket"></i>
+    <span>Cerrar Sesión</span>
+  </a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dashboard Admin - Mesa de Soporte</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/panel_common.css}">
+</head>
+<body th:attr="data-username=${nombreAdmin}">
+
+<div th:replace="~{fragments/sidebar_admin :: sidebar}"></div>
+
+<div class="main">
+    <h2><i class="fa-solid fa-dashboard"></i> Dashboard de Administración</h2>
+
+    <!-- Estadísticas -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <i class="fa-solid fa-ticket"></i>
+            <div class="stat-content">
+                <h3 id="totalTickets">-</h3>
+                <p>Total Tickets</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-folder-open"></i>
+            <div class="stat-content">
+                <h3 id="ticketsAbiertos">-</h3>
+                <p>Abiertos</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-spinner"></i>
+            <div class="stat-content">
+                <h3 id="ticketsEnProceso">-</h3>
+                <p>En Proceso</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-user-clock"></i>
+            <div class="stat-content">
+                <h3 id="ticketsSinAsignar">-</h3>
+                <p>Sin Asignar</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-check-circle"></i>
+            <div class="stat-content">
+                <h3 id="ticketsResueltos">-</h3>
+                <p>Resueltos</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-times-circle"></i>
+            <div class="stat-content">
+                <h3 id="ticketsCerrados">-</h3>
+                <p>Cerrados</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tickets Sin Asignar -->
+    <div class="recent-tickets">
+        <h3><i class="fa-solid fa-exclamation-triangle"></i> Tickets Sin Asignar</h3>
+        <div id="ticketsSinAsignarList" class="tickets-list">
+            <div class="loading">
+                <i class="fa-solid fa-spinner fa-spin"></i> Cargando tickets...
+            </div>
+        </div>
+    </div>
+
+    <!-- Mis Tickets Asignados -->
+    <div class="recent-tickets" style="margin-top: 30px;">
+        <h3><i class="fa-solid fa-user-check"></i> Mis Tickets Asignados</h3>
+        <div id="misTicketsList" class="tickets-list">
+            <div class="loading">
+                <i class="fa-solid fa-spinner fa-spin"></i> Cargando tickets...
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/panel_common.js}"></script>
+<script th:src="@{/js/admin_dashboard.js}"></script>
+</body>
+</html>

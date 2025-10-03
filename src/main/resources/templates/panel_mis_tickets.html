@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mis Tickets - Mesa de Soporte</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/panel_common.css}">
+</head>
+<body th:attr="data-userid=${usuarioId}">
+
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+<div class="main">
+    <h2><i class="fa-solid fa-list"></i> Mis Tickets</h2>
+
+    <div class="filters">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="ABIERTO">Abiertos</button>
+        <button class="filter-btn" data-filter="EN_PROCESO">En Proceso</button>
+        <button class="filter-btn" data-filter="CERRADO">Cerrados</button>
+    </div>
+
+    <div id="ticketsList" class="tickets-list">
+        <div class="loading">Cargando tickets...</div>
+    </div>
+</div>
+
+<script th:src="@{/js/panel_common.js}"></script>
+<script th:src="@{/js/mis_tickets.js}"></script>
+</body>
+</html>
